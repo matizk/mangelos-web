@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foro - Mangel'OS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Mangel'OS</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
+          <li class="nav-item"><a class="nav-link" href="formulario2.html">Registro</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link active" href="foro.html">Foro</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Foro -->
+  <div class="container my-5 pt-5">
+    <h2 class="text-center mb-4">💬 Foro de la Comunidad</h2>
+
+    <!-- Formulario para nuevo post -->
+    <div class="card p-4 mb-4">
+      <h5>Crear nuevo tema</h5>
+      <form id="foroForm">
+        <div class="mb-3">
+          <label for="autor" class="form-label">Nombre</label>
+          <input type="text" id="autor" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="titulo" class="form-label">Título</label>
+          <input type="text" id="titulo" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="contenido" class="form-label">Contenido</label>
+          <textarea id="contenido" class="form-control" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Publicar</button>
+      </form>
+    </div>
+
+    <!-- Lista de posts -->
+    <div id="foroPosts">
+      <h4>Temas recientes:</h4>
+      <div class="list-group" id="postsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const postsList = document.getElementById("postsList");
+    const foroForm = document.getElementById("foroForm");
+
+    // Cargar posts desde localStorage
+    document.addEventListener("DOMContentLoaded", () => {
+      const guardados = JSON.parse(localStorage.getItem("foroPosts")) || [];
+      guardados.forEach(p => agregarPost(p.autor, p.titulo, p.contenido));
+    });
+
+    foroForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      const autor = document.getElementById("autor").value;
+      const titulo = document.getElementById("titulo").value;
+      const contenido = document.getElementById("contenido").value;
+
+      agregarPost(autor, titulo, contenido);
+
+      // Guardar en localStorage
+      const guardados = JSON.parse(localStorage.getItem("foroPosts")) || [];
+      guardados.push({autor, titulo, contenido});
+      localStorage.setItem("foroPosts", JSON.stringify(guardados));
+
+      foroForm.reset();
+    });
+
+    function agregarPost(autor, titulo, contenido){
+      const post = document.createElement("div");
+      post.classList.add("list-group-item", "mb-2");
+      post.innerHTML = `
+        <h5>${titulo}</h5>
+        <p>${contenido}</p>
+        <small class="text-muted">Publicado por: ${autor}</small>
+      `;
+      postsList.prepend(post);
+    }
+  </script>
+</body>
+</html>
