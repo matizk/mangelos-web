@@ -2,6 +2,8 @@
 
 Tienda web estatica para componentes y perifericos de PC. Incluye catalogo de productos, detalle, carrito, pago simulado, registro, login y panel de administracion con almacenamiento en `localStorage`.
 
+![Inicio de MangelOS](docs/img/inicio.png)
+
 ## Funcionalidades
 
 - Catalogo de componentes de PC.
@@ -42,3 +44,7 @@ Abrir `index.html` directamente en el navegador.
 ## Estado
 
 Proyecto academico web consolidado para portafolio.
+
+## Version movil
+
+La aplicacion Android esta en [mangelos-mobile](https://github.com/matizk/mangelos-mobile).
